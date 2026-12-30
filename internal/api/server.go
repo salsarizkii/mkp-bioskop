@@ -29,6 +29,9 @@ func New(db *pgxpool.Pool, secret []byte) http.Handler {
 	mux.Handle("POST /api/v1/showtimes", s.admin(s.createShowtime))
 	mux.Handle("PUT /api/v1/showtimes/{id}", s.admin(s.updateShowtime))
 	mux.Handle("DELETE /api/v1/showtimes/{id}", s.admin(s.deleteShowtime))
+	mux.Handle("GET /api/v1/showtimes/{id}/seats", s.auth(s.listSeats))
+	mux.Handle("GET /api/v1/catalog", s.auth(s.catalog))
+	mux.Handle("GET /", webUI())
 	return mux
 }
 

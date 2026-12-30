@@ -71,6 +71,11 @@ func TestShowtimeAPI(t *testing.T) {
 	url := fmt.Sprintf("/api/v1/showtimes/%.0f", created["id"])
 	call("POST", "/api/v1/showtimes", admin, body(1, start.Add(30*time.Minute)), 409) // overlap
 	call("GET", url, customer, "", 200)
+	call("GET", url+"/seats", customer, "", 200)
+	call("GET", url+"/seats", "", "", 401)
+	call("GET", "/api/v1/catalog", customer, "", 200)
+	call("GET", "/api/v1/catalog", "", "", 401)
+	call("GET", "/", "", "", 200)
 	call("GET", "/api/v1/showtimes?page=1&limit=5&city_id=1", customer, "", 200)
 	call("PUT", url, admin, body(2, start), 200)
 	call("DELETE", url, customer, "", 403)
@@ -91,7 +96,16 @@ func TestShowtimeAPI(t *testing.T) {
 	exec(`UPDATE showtime_seats SET status = 'AVAILABLE', booking_id = NULL, held_until = NULL WHERE showtime_id = $1`)
 	exec(`DELETE FROM bookings WHERE showtime_id = $1`)
 
+	// A showtime that has started is history and cannot be changed.
+	exec(`UPDATE showtimes SET starts_at = '2000-01-01'::timestamptz + $1 * interval '1 day',
+	        ends_at = '2000-01-01 02:00'::timestamptz + $1 * interval '1 day' WHERE id = $1`)
+	call("PUT", url, admin, body(2, start), 409)
+	call("DELETE", url, admin, "", 409)
+	exec(`UPDATE showtimes SET starts_at = '2100-01-01'::timestamptz + $1 * interval '1 day',
+	        ends_at = '2100-01-01 02:00'::timestamptz + $1 * interval '1 day' WHERE id = $1`)
+
 	call("DELETE", url, admin, "", http.StatusNoContent)
 	call("GET", url, admin, "", 404)
 	call("DELETE", url, admin, "", 404)
+	call("GET", url+"/seats", admin, "", 404)
 }

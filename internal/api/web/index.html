@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MKP Cinema — Jadwal Tayang</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <section id="login" hidden>
+    <div class="intro">
+      <p class="logo">MKP<span>Cinema</span></p>
+      <h1>Mau nonton apa hari ini?</h1>
+      <p class="lead">Jadwal tayang semua studio di Semarang dan Jakarta.</p>
+      <div id="wall" class="wall" aria-hidden="true"></div>
+    </div>
+    <form id="login-form" class="card">
+      <h2>Masuk</h2>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Masuk</button>
+      <div id="demo" class="demo" hidden>
+        <span>Coba cepat:</span>
+        <button type="button" class="btn small" data-email="admin@example.com">Admin</button>
+        <button type="button" class="btn small" data-email="customer@example.com">Pelanggan</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <p class="logo">MKP<span>Cinema</span></p>
+      <nav id="cities" class="seg" aria-label="Kota"></nav>
+      <div class="user">
+        <button id="theme" class="btn small" type="button"></button>
+        <button id="add" class="btn primary small" type="button" hidden>+ Jadwal</button>
+        <button id="logout" class="btn small" type="button">Keluar</button>
+      </div>
+    </header>
+    <main>
+      <section id="feature" class="feature"></section>
+      <div id="dates" class="dates" role="group" aria-label="Tanggal"></div>
+      <div class="toolbar">
+        <div id="periods" class="seg" role="group" aria-label="Waktu tayang"></div>
+        <input id="search" type="search" placeholder="Cari film…  ( / )" aria-label="Cari judul film">
+        <div id="views" class="seg" role="group" aria-label="Tampilan"></div>
+      </div>
+      <div id="list" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog id="detail" class="sheet"></dialog>
+
+  <dialog id="editor" class="modal">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <label>Film<select name="movie_id" required></select></label>
+      <label>Studio<select name="studio_id" required></select></label>
+      <div class="row">
+        <label>Mulai (WIB)<input name="starts_at" type="datetime-local" required></label>
+        <label>Harga (Rp)<input name="price" type="number" min="1000" step="1000" required></label>
+      </div>
+      <p class="hint" id="ends-hint"></p>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="posters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -6,7 +6,8 @@
 ## Topologi
 ![Topologi](topologi.jpg)
 
-> Yang diimplementasikan pada skill test (bagian C) adalah login dan CRUD jadwal tayang.
+> Yang diimplementasikan pada skill test (bagian C) adalah login dan CRUD jadwal tayang, ditambah UI web
+> untuk mencobanya (lihat [UI.md](UI.md)).
 > Booking, pembayaran, refund, Redis, queue, dan worker di bawah ini adalah **rancangan**;
 > tabelnya sudah tersedia di `database/01_schema.sql`.
 
@@ -79,7 +80,7 @@ SELECT b.showtime_id, count(*) AS tiket, sum(bs.price) AS pendapatan
 4. Gagal: dicoba ulang dengan jeda bertambah; setelah batas percobaan ditandai `FAILED` untuk ditangani petugas.
 5. Jika pembayaran sebuah pesanan baru masuk setelah jadwal dibatalkan, langsung dibuatkan refund.
 
-Karena itu API jadwal **menolak** mengubah atau menghapus jadwal yang sudah punya pesanan: pembatalannya
+Karena itu API jadwal **menolak** mengubah atau menghapus jadwal yang sudah mulai atau sudah punya pesanan: pembatalannya
 harus lewat alur ini agar uang pelanggan tidak terlewat.
 
 # B. Database Design

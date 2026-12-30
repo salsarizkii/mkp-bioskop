@@ -215,12 +215,17 @@ func (s *server) createShowtime(w http.ResponseWriter, r *http.Request) {
 	s.respondShowtime(w, r, http.StatusCreated, id)
 }
 
-// lockUnsold locks the showtime and its seats, and refuses changes once tickets exist.
+// lockUnsold locks the showtime and its seats, and refuses changes once it has started or tickets exist.
 func lockUnsold(ctx context.Context, tx pgx.Tx, id int64) (studioID int64, err error) {
+	var started bool
 	err = tx.QueryRow(ctx,
-		`SELECT studio_id FROM showtimes WHERE id = $1 AND deleted_at IS NULL FOR UPDATE`, id).Scan(&studioID)
+		`SELECT studio_id, starts_at <= now() FROM showtimes WHERE id = $1 AND deleted_at IS NULL FOR UPDATE`,
+		id).Scan(&studioID, &started)
 	if err != nil {
 		return 0, err
+	}
+	if started {
+		return 0, apiError{http.StatusConflict, "showtime has already started and cannot be changed"}
 	}
 	rows, err := tx.Query(ctx,
 		`SELECT status = 'SOLD' OR (status = 'HELD' AND held_until >= now())

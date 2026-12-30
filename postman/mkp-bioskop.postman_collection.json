@@ -128,6 +128,22 @@
       }
     },
     {
+      "name": "Seat map",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/showtimes/{{showtime_id}}/seats"
+      }
+    },
+    {
+      "name": "Catalog (film & studio)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/catalog"
+      }
+    },
+    {
       "name": "Update showtime",
       "request": {
         "method": "PUT",
